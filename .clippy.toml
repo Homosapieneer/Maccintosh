@@ -1,0 +1,9 @@
+# Maccintosh clippy configuration.
+# These are checked in CI with -D warnings so anything listed here will
+# cause a CI failure if violated.
+
+# Allow longer lines in generated/data-heavy files.
+too-many-lines-threshold = 120
+
+# Cognitive complexity limit per function.
+cognitive-complexity-threshold = 30

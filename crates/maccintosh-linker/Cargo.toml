@@ -1,0 +1,15 @@
+[package]
+name        = "maccintosh-linker"
+description = "Mach-O binary assembler and linker for the Maccintosh cross-compiler"
+version.workspace    = true
+edition.workspace    = true
+license.workspace    = true
+authors.workspace    = true
+repository.workspace = true
+
+[dependencies]
+maccintosh-codegen = { workspace = true }
+thiserror          = { workspace = true }
+byteorder          = { workspace = true }
+
+[dev-dependencies]

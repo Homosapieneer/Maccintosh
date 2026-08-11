@@ -1,0 +1,22 @@
+[package]
+name        = "maccintosh-cli"
+description = "Command-line interface for the Maccintosh cross-compiler"
+version.workspace    = true
+edition.workspace    = true
+license.workspace    = true
+authors.workspace    = true
+repository.workspace = true
+
+[[bin]]
+name = "maccintosh"
+path = "src/main.rs"
+
+[dependencies]
+maccintosh-core = { workspace = true }
+clap            = { workspace = true }
+log             = { workspace = true }
+env_logger      = { workspace = true }
+colored         = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }

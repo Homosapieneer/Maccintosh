@@ -1,0 +1,39 @@
+// strings.macc
+// Tests string literals, character literals, escape sequences, and
+// null-pointer handling.
+
+extern fn printf(fmt: *u8, ...) -> i32;
+extern fn puts(s: *u8) -> i32;
+extern fn strlen(s: *u8) -> i64;
+
+pub fn main() -> i32 {
+    // Plain string
+    puts("plain string");
+
+    // Escape sequences
+    printf("tab:\there\n");
+    printf("newline in middle:\nsecond line\n");
+    printf("backslash: \\\n");
+    printf("quote: \"\n");
+
+    // Hex and unicode escapes
+    printf("\x41\x42\x43\n");         // ABC
+    printf("\u{1F600}\n");            // emoji (if terminal supports it)
+
+    // Character literals used as integers
+    let a: i32 = 'A' as i32;
+    let z: i32 = 'Z' as i32;
+    printf("'A' = %d, 'Z' = %d, range = %d\n", a, z, z - a);
+
+    // Null pointer
+    let p: *u8 = null;
+    if p == null {
+        puts("null pointer check: ok");
+    }
+
+    // String length via libc
+    let msg: *u8 = "hello";
+    printf("strlen(\"hello\") = %d\n", strlen(msg));
+
+    return 0;
+}

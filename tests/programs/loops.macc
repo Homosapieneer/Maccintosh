@@ -1,0 +1,75 @@
+// loops.macc
+// Exercises every loop construct: while, for, do/while, loop+break,
+// continue, and nested loops.
+
+extern fn printf(fmt: *u8, ...) -> i32;
+extern fn puts(s: *u8) -> i32;
+
+pub fn main() -> i32 {
+    // --- while loop ---
+    puts("while: count to 5");
+    let i: i32 = 1;
+    while i <= 5 {
+        printf("  %d\n", i);
+        i += 1;
+    }
+
+    // --- for loop ---
+    puts("for: sum 1..10");
+    let sum: i32 = 0;
+    for let j: i32 = 1; j <= 10; j += 1 {
+        sum += j;
+    }
+    printf("  sum = %d\n", sum);   // 55
+
+    // --- do/while ---
+    puts("do/while: powers of 2 < 100");
+    let n: i32 = 1;
+    do {
+        printf("  %d\n", n);
+        n *= 2;
+    } while n < 100;
+
+    // --- loop + break ---
+    puts("loop+break: first multiple of 7 > 50");
+    let k: i32 = 7;
+    loop {
+        if k > 50 {
+            printf("  %d\n", k);
+            break;
+        }
+        k += 7;
+    }
+
+    // --- continue ---
+    puts("for+continue: odd numbers 1..10");
+    for let m: i32 = 1; m <= 10; m += 1 {
+        if m % 2 == 0 { continue; }
+        printf("  %d\n", m);
+    }
+
+    // --- nested loops ---
+    puts("nested: 3x3 multiplication table");
+    for let r: i32 = 1; r <= 3; r += 1 {
+        for let c: i32 = 1; c <= 3; c += 1 {
+            printf("  %d*%d=%d\n", r, c, r * c);
+        }
+    }
+
+    // --- switch ---
+    puts("switch: day names");
+    let day: i32 = 0;
+    while day < 7 {
+        switch day {
+            case 0: printf("  Monday\n");
+            case 1: printf("  Tuesday\n");
+            case 2: printf("  Wednesday\n");
+            case 3: printf("  Thursday\n");
+            case 4: printf("  Friday\n");
+            default: printf("  Weekend\n");
+        }
+        day += 1;
+    }
+
+    return 0;
+}

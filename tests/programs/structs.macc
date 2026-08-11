@@ -1,0 +1,68 @@
+// structs.macc
+// Tests struct declarations, type aliases, global variables, and pub items.
+// Struct field access requires a type-checker pass (not yet implemented),
+// so this program tests the items that are fully supported at codegen time.
+
+extern fn printf(fmt: *u8, ...) -> i32;
+extern fn puts(s: *u8) -> i32;
+
+// Type alias
+type Byte   = u8;
+type Index  = i64;
+
+// Struct declarations (type-only -- no field access in codegen yet)
+struct Point {
+    x: f64,
+    y: f64,
+}
+
+struct Rect {
+    top_left:     Point,
+    bottom_right: Point,
+}
+
+// Global variables
+global mut call_count: i64;
+
+fn increment() -> void {
+    call_count += 1;
+}
+
+fn get_count() -> i64 {
+    return call_count;
+}
+
+fn max(a: i64, b: i64) -> i64 {
+    return a > b ? a : b;
+}
+
+fn min(a: i64, b: i64) -> i64 {
+    return a < b ? a : b;
+}
+
+fn clamp(val: i64, lo: i64, hi: i64) -> i64 {
+    return max(lo, min(val, hi));
+}
+
+pub fn main() -> i32 {
+    puts("--- struct / type / global test ---");
+
+    // Global mutation
+    increment();
+    increment();
+    increment();
+    printf("call_count = %d\n", get_count());
+
+    // Type alias used as variable type
+    let idx: Index = 42;
+    printf("idx = %d\n", idx);
+
+    // Functions using multiple args
+    printf("max(3,7)       = %d\n", max(3, 7));
+    printf("min(3,7)       = %d\n", min(3, 7));
+    printf("clamp(10,0,5)  = %d\n", clamp(10, 0, 5));
+    printf("clamp(-5,0,5)  = %d\n", clamp(-5, 0, 5));
+    printf("clamp(3,0,5)   = %d\n", clamp(3, 0, 5));
+
+    return 0;
+}

@@ -1,0 +1,31 @@
+// pointers.macc
+// Tests raw pointer operations: address-of, dereference, pointer arithmetic,
+// and passing pointers to extern functions.
+
+extern fn printf(fmt: *u8, ...) -> i32;
+extern fn puts(s: *u8) -> i32;
+
+fn double_value(p: *i64) -> void {
+    // Dereference and write back through pointer.
+    // *p = *p * 2  -- written as compound assignment via deref
+    let v: i64 = *p;
+    *p = v * 2;
+}
+
+pub fn main() -> i32 {
+    // Address-of and dereference
+    let x: i64 = 21;
+    double_value(&x);
+    printf("after double_value: x = %d\n", x);   // 42
+
+    // Null check
+    let np: *i64 = null;
+    if np == null {
+        puts("null pointer: ok");
+    }
+
+    // sizeof pointer is always 8 on x86-64
+    printf("sizeof(*i64) = %d\n", sizeof(*i64) as i32);
+
+    return 0;
+}

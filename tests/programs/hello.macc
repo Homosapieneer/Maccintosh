@@ -1,0 +1,10 @@
+// hello.macc
+// The classic first program. Calls the C standard library puts() to print
+// a string. The binary links against libSystem.B.dylib at runtime on macOS.
+
+extern fn puts(s: *u8) -> i32;
+
+pub fn main() -> void {
+    puts("hello from maccintosh");
+    puts("running on macOS, compiled on Windows");
+}

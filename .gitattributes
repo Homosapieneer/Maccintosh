@@ -1,0 +1,16 @@
+# Normalise all text files to LF in the repository.
+# Windows checkouts will still use CRLF locally if core.autocrlf=true,
+# but the stored content is always LF.
+* text=auto eol=lf
+
+# Rust source -- always LF
+*.rs    text eol=lf
+*.toml  text eol=lf
+*.yml   text eol=lf
+*.md    text eol=lf
+*.macc  text eol=lf
+
+# Binary build outputs -- never touch line endings
+*.out   binary
+*.exe   binary
+*.bin   binary

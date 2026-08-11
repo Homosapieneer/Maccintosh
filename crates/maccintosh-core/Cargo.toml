@@ -1,0 +1,23 @@
+[package]
+name        = "maccintosh-core"
+description = "Compilation pipeline orchestration and unified diagnostics for Maccintosh"
+version.workspace    = true
+edition.workspace    = true
+license.workspace    = true
+authors.workspace    = true
+repository.workspace = true
+
+[dependencies]
+maccintosh-ast     = { workspace = true }
+maccintosh-lexer   = { workspace = true }
+maccintosh-parser  = { workspace = true }
+maccintosh-codegen = { workspace = true }
+maccintosh-linker  = { workspace = true }
+thiserror          = { workspace = true }
+log                = { workspace = true }
+serde_json         = { workspace = true }
+
+[dev-dependencies]
+env_logger = { workspace = true }
+tempfile   = { workspace = true }
+serde_json = { workspace = true }

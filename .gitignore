@@ -1,0 +1,12 @@
+/target
+Cargo.lock
+**/*.orig
+**/*.bak
+*.macc.o
+a.out
+*.dSYM/
+.DS_Store
+# compiled test outputs (Mach-O binaries, not useful on Windows)
+tests/out/*.out
+tests/out/*.bin
+!tests/out/.gitkeep

@@ -1,0 +1,52 @@
+[workspace]
+members = [
+    "crates/maccintosh-ast",
+    "crates/maccintosh-lexer",
+    "crates/maccintosh-parser",
+    "crates/maccintosh-codegen",
+    "crates/maccintosh-linker",
+    "crates/maccintosh-core",
+    "crates/maccintosh-cli",
+]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+authors = ["Maccintosh Contributors"]
+repository = "https://github.com/yourname/maccintosh"
+rust-version = "1.74"
+
+[workspace.dependencies]
+# Internal crates
+maccintosh-ast     = { path = "crates/maccintosh-ast" }
+maccintosh-lexer   = { path = "crates/maccintosh-lexer" }
+maccintosh-parser  = { path = "crates/maccintosh-parser" }
+maccintosh-codegen = { path = "crates/maccintosh-codegen" }
+maccintosh-linker  = { path = "crates/maccintosh-linker" }
+maccintosh-core    = { path = "crates/maccintosh-core" }
+
+# External dependencies
+anyhow      = "1.0"
+thiserror   = "1.0"
+clap        = { version = "4.5", features = ["derive", "color", "wrap_help"] }
+log         = "0.4"
+env_logger  = "0.11"
+serde       = { version = "1.0", features = ["derive"] }
+serde_json  = "1.0"
+byteorder   = "1.5"
+memchr      = "2.7"
+indicatif   = "0.17"
+colored     = "2.1"
+tempfile    = "3.10"
+
+[profile.release]
+opt-level     = 3
+lto           = "thin"
+codegen-units = 1
+strip         = "symbols"
+
+[profile.dev]
+opt-level = 0
+debug     = true

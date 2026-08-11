@@ -1,0 +1,15 @@
+[package]
+name        = "maccintosh-codegen"
+description = "x86-64 code generation backend targeting macOS Mach-O"
+version.workspace    = true
+edition.workspace    = true
+license.workspace    = true
+authors.workspace    = true
+repository.workspace = true
+
+[dependencies]
+maccintosh-ast = { workspace = true }
+thiserror      = { workspace = true }
+byteorder      = { workspace = true }
+
+[dev-dependencies]

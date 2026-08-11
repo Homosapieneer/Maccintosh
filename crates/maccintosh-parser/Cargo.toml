@@ -1,0 +1,15 @@
+[package]
+name        = "maccintosh-parser"
+description = "Recursive descent parser for the MacC source language"
+version.workspace    = true
+edition.workspace    = true
+license.workspace    = true
+authors.workspace    = true
+repository.workspace = true
+
+[dependencies]
+maccintosh-ast   = { workspace = true }
+maccintosh-lexer = { workspace = true }
+thiserror        = { workspace = true }
+
+[dev-dependencies]

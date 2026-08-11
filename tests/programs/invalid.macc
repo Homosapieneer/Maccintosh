@@ -1,0 +1,11 @@
+// invalid.macc
+// This file is intentionally broken. The `maccintosh check` command should
+// reject it and exit non-zero. Used by the build.yml smoke test to verify
+// that the compiler correctly reports errors.
+
+fn broken( -> void {
+    let x = $$$;
+    return missing_semicolon
+}
+
+// no main function -- linker would also reject this
